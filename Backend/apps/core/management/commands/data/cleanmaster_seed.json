@@ -1,0 +1,1022 @@
+{
+  "_generated_from": "src/content/{uz,ru,company,services,partners}.ts",
+  "company": {
+    "name": "Clean Master",
+    "phone_primary": "+998 90 123 45 67",
+    "phone_secondary": "+998 71 200 00 00",
+    "email": "info@cleanmaster.uz",
+    "telegram_url": "https://t.me/cleanmaster_uz",
+    "instagram_url": "https://instagram.com/cleanmaster.uz",
+    "site_url": "https://cleanmaster.uz",
+    "working_hours": {
+      "uz": "24/7",
+      "ru": "24/7"
+    },
+    "address": {
+      "uz": "Amir Temur ko'chasi, 1\nToshkent, O'zbekiston",
+      "ru": "улица Амира Темура, 1\nТашкент, Узбекистан"
+    },
+    "default_seo_title": {
+      "uz": "Clean Master — Professional cleaning va outsourcing | Toshkent",
+      "ru": "Clean Master — профессиональный клининг и аутсорсинг | Ташкент"
+    },
+    "default_seo_description": {
+      "uz": "Biznes markazlari, zavodlar va qurilish obyektlari uchun professional cleaning: general cleaning, remontdan keyingi tozalash, fasad va oyna yuvish, marmar polirovka. 50–200+ xodimgacha outsourcing. 7 yillik tajriba.",
+      "ru": "Профессиональный клининг бизнес-центров, заводов и строительных объектов: генеральная уборка, уборка после ремонта, мойка фасадов и окон, полировка мрамора. Аутсорсинг персонала от 50 до 200+ человек. 7 лет опыта."
+    },
+    "footer_tagline": {
+      "uz": "Professional cleaning va outsourcing — 2018-yildan buyon.",
+      "ru": "Профессиональный клининг и аутсорсинг — с 2018 года."
+    },
+    "copyright": {
+      "uz": "Barcha huquqlar himoyalangan.",
+      "ru": "Все права защищены."
+    },
+    "hero_title": {
+      "uz": "Mukammal tozalik. Professional nazorat.",
+      "ru": "Безупречная чистота. Профессиональный контроль."
+    },
+    "hero_subtitle": {
+      "uz": "Biznes markazlari, ishlab chiqarish korxonalari, qurilish obyektlari va korporativ mijozlar uchun professional cleaning va outsourcing xizmatlari.",
+      "ru": "Профессиональный клининг и аутсорсинг персонала для бизнес-центров, производственных предприятий, строительных объектов и корпоративных клиентов."
+    },
+    "hero_cta_label": {
+      "uz": "Obyektni bepul baholatish",
+      "ru": "Бесплатная оценка объекта"
+    }
+  },
+  "services": [
+    {
+      "code_key": "general",
+      "slug": "general-cleaning",
+      "number": "01",
+      "layout": "editorial",
+      "order": 0,
+      "title": {
+        "uz": "General cleaning",
+        "ru": "Генеральная уборка"
+      },
+      "short_title": {
+        "uz": "General cleaning",
+        "ru": "Генеральная уборка"
+      },
+      "summary": {
+        "uz": "Obyektni to'liq va tizimli chuqur tozalash.",
+        "ru": "Полная системная глубокая уборка объекта."
+      },
+      "description": {
+        "uz": "Uy, ofis, biznes markazi, savdo majmuasi, mehmonxona, klinika va restoran obyektlarini bosqichma-bosqich chuqur tozalash. Ish qoplama turiga qarab rejalashtiriladi va obyekt ish grafigiga moslashtiriladi.",
+        "ru": "Поэтапная глубокая уборка квартир, офисов, бизнес-центров, торговых комплексов, гостиниц, клиник и ресторанов. Работы планируются по типам покрытий и подстраиваются под график объекта."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Pol qoplamalari — qoplama turiga mos mashinali ishlov",
+            "ru": "Напольные покрытия — машинная обработка по типу покрытия"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Devor, eshik va eshik romlari",
+            "ru": "Стены, двери и дверные коробки"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Qo'l yetadigan shift yuzalari va ventilyatsiya panjaralari",
+            "ru": "Доступные поверхности потолка и вентиляционные решётки"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Oynalar, oyna romlari va derazaoldi",
+            "ru": "Окна, оконные рамы и подоконники"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Mebel yuzalari va ish joylari",
+            "ru": "Поверхности мебели и рабочие места"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Sanitar tugunlar va ular uchun alohida inventar",
+            "ru": "Санузлы с отдельным инвентарём"
+          }
+        },
+        {
+          "order": 6,
+          "title": {
+            "uz": "Zinapoya, koridor va umumiy foydalanish zonalari",
+            "ru": "Лестницы, коридоры и зоны общего пользования"
+          }
+        },
+        {
+          "order": 7,
+          "title": {
+            "uz": "Yetib borish qiyin burchaklar va plintus chiziqlari",
+            "ru": "Труднодоступные углы и линии плинтусов"
+          }
+        }
+      ],
+      "object_types": [
+        "Ofis",
+        "Biznes markazi",
+        "Mehmonxona",
+        "Klinika",
+        "Restoran"
+      ]
+    },
+    {
+      "code_key": "postConstruction",
+      "slug": "remontdan-keyin",
+      "number": "02",
+      "layout": "split",
+      "order": 1,
+      "title": {
+        "uz": "Remontdan keyingi professional tozalash",
+        "ru": "Профессиональная уборка после ремонта"
+      },
+      "short_title": {
+        "uz": "Remontdan keyin",
+        "ru": "После ремонта"
+      },
+      "summary": {
+        "uz": "Qurilish changidan foydalanishga tayyor obyektgacha.",
+        "ru": "От строительной пыли до объекта, готового к эксплуатации."
+      },
+      "description": {
+        "uz": "Remont yakunlangach obyekt hali ishlatib bo'lmaydigan holatda bo'ladi: chang ventilyatsiyaga, bo'yoq oynaga, sement esa pol choklariga o'rnashgan bo'ladi. Bu bosqich obyektni topshirishdan oldingi oxirgi ish.",
+        "ru": "После завершения ремонта объект ещё непригоден к использованию: пыль осела в вентиляции, краска — на стекле, цемент — в швах пола. Это последний этап перед сдачей объекта."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Qurilish changini bosqichma-bosqich yig'ish — HEPA filtrli sanoat changyutgichlari bilan",
+            "ru": "Поэтапный сбор строительной пыли — промышленными пылесосами с HEPA-фильтрами"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Bo'yoq, gruntovka va germetik qoldiqlarini yuzalardan olib tashlash",
+            "ru": "Удаление остатков краски, грунтовки и герметика с поверхностей"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Sement va gips qoldiqlarini qoplamaga zarar yetkazmasdan tozalash",
+            "ru": "Удаление цемента и гипса без повреждения покрытия"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Oyna, oyna romlari va profillardan qurilish plyonkasi va yopishqoq izlarni olib tashlash",
+            "ru": "Снятие защитной плёнки и следов клея со стёкол и профилей"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Pol qoplamasini mashinali chuqur yuvish",
+            "ru": "Машинная глубокая мойка напольного покрытия"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Sanitar tuguni va inshootlarni ishga tayyorlash",
+            "ru": "Подготовка санузлов и инженерных точек к эксплуатации"
+          }
+        }
+      ],
+      "object_types": [
+        "Qurilish obyekti",
+        "Yangi ofis",
+        "Turar-joy majmuasi",
+        "Savdo markazi"
+      ]
+    },
+    {
+      "code_key": "facade",
+      "slug": "fasad",
+      "number": "03",
+      "layout": "sticky",
+      "order": 2,
+      "title": {
+        "uz": "Fasad va baland binolar oynalarini yuvish",
+        "ru": "Мойка фасадов и окон высотных зданий"
+      },
+      "short_title": {
+        "uz": "Fasad va oyna",
+        "ru": "Фасад и окна"
+      },
+      "summary": {
+        "uz": "Balandlikdagi shisha, alyukobond va tashqi qoplamalar.",
+        "ru": "Стекло, алюкобонд и наружная облицовка на высоте."
+      },
+      "description": {
+        "uz": "Baland binolar oynalari, shisha va alyukobond fasadlar hamda binoning tashqi qoplamasi. Ish balandlikda olib borilganligi sababli har bir bosqich xavfsizlik talablari va ob-havo sharoitiga qarab rejalashtiriladi.",
+        "ru": "Окна высотных зданий, стеклянные и алюкобондовые фасады, а также наружная облицовка здания. Работы ведутся на высоте, поэтому каждый этап планируется по требованиям безопасности и погодным условиям."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Baland binolar oynalarini ichki va tashqi tomondan yuvish",
+            "ru": "Мойка окон высотных зданий изнутри и снаружи"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Shisha fasadlar — chiziq qoldirmaydigan texnologiya bilan",
+            "ru": "Стеклянные фасады — по технологии без разводов"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Alyukobond va kompozit panellarni tozalash",
+            "ru": "Очистка алюкобондовых и композитных панелей"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Bino tashqi qoplamasini yuqori bosimli apparat bilan yuvish",
+            "ru": "Мойка наружной облицовки аппаратами высокого давления"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Oyna profillari, ramkalar va drenaj chiziqlari",
+            "ru": "Оконные профили, рамы и дренажные линии"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Balandlikda ishlash uchun sertifikatlangan himoya tizimlari",
+            "ru": "Сертифицированные системы защиты для работы на высоте"
+          }
+        }
+      ],
+      "object_types": [
+        "Biznes markazi",
+        "Ko'p qavatli bino",
+        "Savdo markazi",
+        "Zavod"
+      ]
+    },
+    {
+      "code_key": "marble",
+      "slug": "marmar-granit",
+      "number": "04",
+      "layout": "stages",
+      "order": 3,
+      "title": {
+        "uz": "Granit va marmarga professional ishlov",
+        "ru": "Профессиональная обработка гранита и мрамора"
+      },
+      "short_title": {
+        "uz": "Granit va marmar",
+        "ru": "Гранит и мрамор"
+      },
+      "summary": {
+        "uz": "Chuqur tozalash, polirovka va kristallash.",
+        "ru": "Глубокая чистка, полировка и кристаллизация."
+      },
+      "description": {
+        "uz": "Tabiiy tosh vaqt o'tishi bilan mikro-chiziqlar to'playdi va aks ettirish qobiliyatini yo'qotadi. Ishlov bosqichma-bosqich olib boriladi — har bosqichda abraziv donadorligi kichrayadi, so'ngida yuza kristallanadi.",
+        "ru": "Природный камень со временем набирает микроцарапины и теряет отражающую способность. Обработка идёт поэтапно — на каждом шаге зернистость абразива уменьшается, в конце поверхность кристаллизуется."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Chuqur tozalash va eski qoplama qatlamini olib tashlash",
+            "ru": "Глубокая чистка и снятие старого слоя покрытия"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Bosqichma-bosqich abraziv ishlov — yirikdan maydaga",
+            "ru": "Поэтапная абразивная обработка — от крупной к мелкой"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Polirovka va yuzani tekislash",
+            "ru": "Полировка и выравнивание поверхности"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Kristallash — yuzaning himoya qatlamini shakllantirish",
+            "ru": "Кристаллизация — формирование защитного слоя"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Chok va o'tish joylarini tiklash",
+            "ru": "Восстановление швов и переходов"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Keyingi parvarish bo'yicha tavsiyalar",
+            "ru": "Рекомендации по дальнейшему уходу"
+          }
+        }
+      ],
+      "object_types": [
+        "Biznes markazi lobbi",
+        "Mehmonxona",
+        "Bank",
+        "Savdo markazi"
+      ]
+    },
+    {
+      "code_key": "floor",
+      "slug": "pol",
+      "number": "05",
+      "layout": "triptych",
+      "order": 4,
+      "title": {
+        "uz": "Pol qoplamalarini professional tozalash",
+        "ru": "Профессиональная чистка напольных покрытий"
+      },
+      "short_title": {
+        "uz": "Pol qoplamalari",
+        "ru": "Напольные покрытия"
+      },
+      "summary": {
+        "uz": "Keramogranitdan sanoat pollarigacha — mashinali ishlov.",
+        "ru": "От керамогранита до промышленных полов — машинная обработка."
+      },
+      "description": {
+        "uz": "Har bir qoplama o'z mashinasini, o'z cho'tkasini va o'z kimyoviy vositasini talab qiladi. Noto'g'ri tanlov qoplamani buzadi, shuning uchun ish avval qoplama turini aniqlashdan boshlanadi.",
+        "ru": "Каждое покрытие требует своей машины, своей щётки и своей химии. Неверный выбор разрушает покрытие, поэтому работа начинается с определения типа покрытия."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Keramogranit va plitka",
+            "ru": "Керамогранит и плитка"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Marmar va granit",
+            "ru": "Мрамор и гранит"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Beton va mozaika pollar",
+            "ru": "Бетонные и мозаичные полы"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Epoksid va sanoat qoplamalari",
+            "ru": "Эпоксидные и промышленные покрытия"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Ombor va sex maydonlari",
+            "ru": "Складские и цеховые площади"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Chok chiziqlarini alohida tozalash",
+            "ru": "Отдельная обработка линий швов"
+          }
+        }
+      ],
+      "object_types": [
+        "Zavod",
+        "Ombor",
+        "Savdo markazi",
+        "Biznes markazi"
+      ]
+    },
+    {
+      "code_key": "construction",
+      "slug": "qurilishdan-keyin",
+      "number": "06",
+      "layout": "checklist",
+      "order": 5,
+      "title": {
+        "uz": "Obyektni foydalanishga tayyor holatda topshirish",
+        "ru": "Сдача объекта в готовом к эксплуатации виде"
+      },
+      "short_title": {
+        "uz": "Topshirishga tayyorlash",
+        "ru": "Подготовка к сдаче"
+      },
+      "summary": {
+        "uz": "Qurilish qoldiqlari tozalanadi, obyekt qabulga tayyorlanadi.",
+        "ru": "Строительные остатки удаляются, объект готовится к приёмке."
+      },
+      "description": {
+        "uz": "Qurilish tashkilotlari uchun alohida bosqich: obyekt buyurtmachiga topshirilishidan oldin qurilish changi, bo'yoq va sement qoldiqlaridan tozalanadi va har bir zona ko'rib chiqiladi.",
+        "ru": "Отдельный этап для строительных организаций: перед передачей заказчику объект очищается от строительной пыли, краски и цемента, и каждая зона проходит осмотр."
+      },
+      "inclusions": [
+        {
+          "order": 0,
+          "title": {
+            "uz": "Qurilish changi — ventilyatsiya panjaralari va yuqori yuzalar bilan birga",
+            "ru": "Строительная пыль — вместе с вентиляционными решётками и верхними поверхностями"
+          }
+        },
+        {
+          "order": 1,
+          "title": {
+            "uz": "Bo'yoq va gruntovka qoldiqlari",
+            "ru": "Остатки краски и грунтовки"
+          }
+        },
+        {
+          "order": 2,
+          "title": {
+            "uz": "Sement, gips va yopishtiruvchi qoldiqlari",
+            "ru": "Цемент, гипс и остатки клеевых составов"
+          }
+        },
+        {
+          "order": 3,
+          "title": {
+            "uz": "Oyna va profillardan himoya plyonkasi",
+            "ru": "Защитная плёнка со стёкол и профилей"
+          }
+        },
+        {
+          "order": 4,
+          "title": {
+            "uz": "Pol qoplamasini yakuniy mashinali yuvish",
+            "ru": "Финишная машинная мойка напольного покрытия"
+          }
+        },
+        {
+          "order": 5,
+          "title": {
+            "uz": "Zona-zona yakuniy ko'rik va supervisor imzosi",
+            "ru": "Зональный финальный осмотр и подпись супервайзера"
+          }
+        }
+      ],
+      "object_types": [
+        "Qurilish tashkiloti",
+        "Yangi bino",
+        "Turar-joy majmuasi"
+      ]
+    },
+    {
+      "code_key": "outsourcing",
+      "slug": "outsourcing",
+      "number": "07",
+      "layout": "dark",
+      "order": 6,
+      "title": {
+        "uz": "Outsourcing xizmati",
+        "ru": "Аутсорсинг персонала"
+      },
+      "short_title": {
+        "uz": "Outsourcing",
+        "ru": "Аутсорсинг"
+      },
+      "summary": {
+        "uz": "Doimiy jamoa, supervisor va sifat nazorati bilan.",
+        "ru": "Постоянная команда с супервайзером и контролем качества."
+      },
+      "description": {
+        "uz": "Korxona va tashkilotlarga uzoq muddatli shartnoma asosida professional xodimlar taqdim etiladi. Tanlash, o'qitish, almashtirish va kundalik nazorat Clean Master zimmasida qoladi.",
+        "ru": "Предприятиям и организациям предоставляется профессиональный персонал по долгосрочному договору. Подбор, обучение, замена и ежедневный контроль остаются на стороне Clean Master."
+      },
+      "inclusions": [],
+      "object_types": []
+    }
+  ],
+  "object_types": [
+    {
+      "order": 0,
+      "title": {
+        "uz": "Biznes markazlari",
+        "ru": "Бизнес-центры"
+      }
+    },
+    {
+      "order": 1,
+      "title": {
+        "uz": "Zavodlar",
+        "ru": "Заводы"
+      }
+    },
+    {
+      "order": 2,
+      "title": {
+        "uz": "Fabrikalar",
+        "ru": "Фабрики"
+      }
+    },
+    {
+      "order": 3,
+      "title": {
+        "uz": "Ofislar",
+        "ru": "Офисы"
+      }
+    },
+    {
+      "order": 4,
+      "title": {
+        "uz": "Savdo markazlari",
+        "ru": "Торговые центры"
+      }
+    },
+    {
+      "order": 5,
+      "title": {
+        "uz": "Mehmonxonalar",
+        "ru": "Гостиницы"
+      }
+    },
+    {
+      "order": 6,
+      "title": {
+        "uz": "Restoranlar",
+        "ru": "Рестораны"
+      }
+    },
+    {
+      "order": 7,
+      "title": {
+        "uz": "Klinikalar",
+        "ru": "Клиники"
+      }
+    },
+    {
+      "order": 8,
+      "title": {
+        "uz": "Banklar",
+        "ru": "Банки"
+      }
+    },
+    {
+      "order": 9,
+      "title": {
+        "uz": "O'quv markazlari",
+        "ru": "Учебные центры"
+      }
+    },
+    {
+      "order": 10,
+      "title": {
+        "uz": "Ko'p qavatli uylar",
+        "ru": "Многоэтажные дома"
+      }
+    },
+    {
+      "order": 11,
+      "title": {
+        "uz": "Xususiy uylar",
+        "ru": "Частные дома"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "order": 0,
+      "value": {
+        "uz": "7+",
+        "ru": "7+"
+      },
+      "label": {
+        "uz": "yillik tajriba",
+        "ru": "лет опыта"
+      },
+      "count_to": 7,
+      "suffix": "+"
+    },
+    {
+      "order": 1,
+      "value": {
+        "uz": "200+",
+        "ru": "200+"
+      },
+      "label": {
+        "uz": "xodimgacha outsourcing",
+        "ru": "человек на аутсорсинге"
+      },
+      "count_to": 200,
+      "suffix": "+"
+    },
+    {
+      "order": 2,
+      "value": {
+        "uz": "24/7",
+        "ru": "24/7"
+      },
+      "label": {
+        "uz": "xizmat imkoniyati",
+        "ru": "режим обслуживания"
+      },
+      "count_to": null,
+      "suffix": ""
+    },
+    {
+      "order": 3,
+      "value": {
+        "uz": "Professional",
+        "ru": "Профессиональный"
+      },
+      "label": {
+        "uz": "sifat nazorati",
+        "ru": "контроль качества"
+      },
+      "count_to": null,
+      "suffix": ""
+    }
+  ],
+  "process_steps": [
+    {
+      "order": 0,
+      "number": "01",
+      "title": {
+        "uz": "Obyektni ko'zdan kechirish",
+        "ru": "Осмотр объекта"
+      },
+      "description": {
+        "uz": "Mutaxassis obyektga bepul chiqadi, maydon, qoplama turlari va ifloslanish darajasini aniqlaydi.",
+        "ru": "Специалист бесплатно выезжает на объект, определяет площадь, типы покрытий и степень загрязнения."
+      }
+    },
+    {
+      "order": 1,
+      "number": "02",
+      "title": {
+        "uz": "Narx va reja",
+        "ru": "Стоимость и план"
+      },
+      "description": {
+        "uz": "Hajm bo'yicha smeta, muddat, jamoa tarkibi va texnika ro'yxati taqdim etiladi.",
+        "ru": "Предоставляем смету по объёму, сроки, состав команды и перечень техники."
+      }
+    },
+    {
+      "order": 2,
+      "number": "03",
+      "title": {
+        "uz": "Jamoa shakllantirish",
+        "ru": "Формирование команды"
+      },
+      "description": {
+        "uz": "Obyekt turiga mos malakali xodimlar va supervisor tayinlanadi, uskunalar tayyorlanadi.",
+        "ru": "Назначаем квалифицированный персонал и супервайзера под тип объекта, готовим оборудование."
+      }
+    },
+    {
+      "order": 3,
+      "number": "04",
+      "title": {
+        "uz": "Professional bajarish",
+        "ru": "Профессиональное выполнение"
+      },
+      "description": {
+        "uz": "Ishlar bosqichma-bosqich olib boriladi, texnologiya va xavfsizlik talablariga rioya qilinadi.",
+        "ru": "Работы ведутся поэтапно, с соблюдением технологии и требований безопасности."
+      }
+    },
+    {
+      "order": 4,
+      "number": "05",
+      "title": {
+        "uz": "Sifat nazorati va topshirish",
+        "ru": "Контроль качества и сдача"
+      },
+      "description": {
+        "uz": "Yakuniy qabul mijoz ishtirokida o'tkaziladi va obyekt foydalanishga tayyor topshiriladi.",
+        "ru": "Финальная приёмка проводится с участием заказчика, объект сдаётся готовым к эксплуатации."
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "order": 0,
+      "question": {
+        "uz": "Narx qanday hisoblanadi?",
+        "ru": "Как рассчитывается стоимость?"
+      },
+      "answer": {
+        "uz": "Narx maydon, qoplama turlari, ifloslanish darajasi va ish muddatiga qarab belgilanadi. Shuning uchun smeta obyektni ko'zdan kechirgandan keyin tayyorlanadi — masofadan aniq raqam aytish obyektga ham, sizga ham adolatsiz bo'ladi.",
+        "ru": "Стоимость зависит от площади, типов покрытий, степени загрязнения и сроков. Поэтому смета готовится после осмотра объекта — называть точную цифру дистанционно было бы нечестно и по отношению к объекту, и по отношению к вам."
+      }
+    },
+    {
+      "order": 1,
+      "question": {
+        "uz": "Obyektni oldindan ko'rib chiqasizmi?",
+        "ru": "Осматриваете ли вы объект заранее?"
+      },
+      "answer": {
+        "uz": "Ha. Mutaxassis obyektga bepul chiqadi, maydonni o'lchaydi, qoplama turlarini va kirish sharoitlarini aniqlaydi. Shundan keyingina ish hajmi va smeta tayyorlanadi.",
+        "ru": "Да. Специалист выезжает на объект бесплатно, замеряет площадь, определяет типы покрытий и условия доступа. Только после этого готовятся объём работ и смета."
+      }
+    },
+    {
+      "order": 2,
+      "question": {
+        "uz": "Katta obyektlar bilan ishlaysizmi?",
+        "ru": "Работаете ли вы с крупными объектами?"
+      },
+      "answer": {
+        "uz": "Ha. Biznes markazlari, zavodlar, savdo majmualari va ko'p qavatli qurilish obyektlari asosiy yo'nalishlarimizdan biri. Katta obyektga alohida jamoa va supervisor biriktiriladi.",
+        "ru": "Да. Бизнес-центры, заводы, торговые комплексы и многоэтажные строительные объекты — одно из основных направлений. На крупный объект выделяются отдельная команда и супервайзер."
+      }
+    },
+    {
+      "order": 3,
+      "question": {
+        "uz": "Remontdan keyingi cleaning qancha vaqt oladi?",
+        "ru": "Сколько занимает уборка после ремонта?"
+      },
+      "answer": {
+        "uz": "Muddat maydonga va qurilish qoldiqlarining hajmiga bog'liq. Aniq muddat obyektni ko'zdan kechirgandan so'ng, ish rejasi bilan birga taqdim etiladi.",
+        "ru": "Срок зависит от площади и объёма строительных остатков. Точный срок предоставляется после осмотра объекта, вместе с планом работ."
+      }
+    },
+    {
+      "order": 4,
+      "question": {
+        "uz": "Outsourcing uchun nechta xodim taqdim etish mumkin?",
+        "ru": "Сколько сотрудников можно предоставить по аутсорсингу?"
+      },
+      "answer": {
+        "uz": "50 dan 200+ gacha. Tarkib obyekt hajmi va grafigiga qarab shakllantiriladi, kerak bo'lganda shartnoma davomida o'zgartiriladi.",
+        "ru": "От 50 до 200+. Состав формируется под объём и график объекта и при необходимости меняется в течение договора."
+      }
+    },
+    {
+      "order": 5,
+      "question": {
+        "uz": "24/7 xizmat mavjudmi?",
+        "ru": "Есть ли круглосуточное обслуживание?"
+      },
+      "answer": {
+        "uz": "Ha. Tungi va dam olish kunlaridagi smenalar obyekt ishini to'xtatmasdan ishlash imkonini beradi — bu biznes markazlari va savdo majmualari uchun ko'pincha asosiy shart.",
+        "ru": "Да. Ночные смены и смены в выходные позволяют работать, не останавливая объект — для бизнес-центров и торговых комплексов это часто основное условие."
+      }
+    },
+    {
+      "order": 6,
+      "question": {
+        "uz": "Professional uskunalar ishlatiladimi?",
+        "ru": "Используется ли профессиональное оборудование?"
+      },
+      "answer": {
+        "uz": "Ha. Pol yuvish mashinalari, bir diskli mashinalar, yuqori bosimli apparatlar, HEPA filtrli sanoat changyutgichlari va balandlikda ishlash tizimlari. Uskuna va kimyoviy vosita qoplama turiga qarab tanlanadi.",
+        "ru": "Да. Поломоечные машины, однодисковые машины, аппараты высокого давления, промышленные пылесосы с HEPA-фильтрами и системы для работы на высоте. Оборудование и химия подбираются под тип покрытия."
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "area": "header",
+      "order": 0,
+      "url": "/xizmatlar",
+      "label": {
+        "uz": "Xizmatlar",
+        "ru": "Услуги"
+      }
+    },
+    {
+      "area": "header",
+      "order": 1,
+      "url": "/#outsourcing",
+      "label": {
+        "uz": "Outsourcing",
+        "ru": "Аутсорсинг"
+      }
+    },
+    {
+      "area": "header",
+      "order": 2,
+      "url": "/#imkoniyatlar",
+      "label": {
+        "uz": "Imkoniyatlar",
+        "ru": "Возможности"
+      }
+    },
+    {
+      "area": "header",
+      "order": 3,
+      "url": "/biz-haqimizda",
+      "label": {
+        "uz": "Biz haqimizda",
+        "ru": "О компании"
+      }
+    }
+  ],
+  "seo_entries": [
+    {
+      "path": "/",
+      "title": {
+        "uz": "Clean Master — Professional cleaning va outsourcing | Toshkent",
+        "ru": "Clean Master — профессиональный клининг и аутсорсинг | Ташкент"
+      },
+      "description": {
+        "uz": "Biznes markazlari, zavodlar va qurilish obyektlari uchun professional cleaning: general cleaning, remontdan keyingi tozalash, fasad va oyna yuvish, marmar polirovka. 50–200+ xodimgacha outsourcing. 7 yillik tajriba.",
+        "ru": "Профессиональный клининг бизнес-центров, заводов и строительных объектов: генеральная уборка, уборка после ремонта, мойка фасадов и окон, полировка мрамора. Аутсорсинг персонала от 50 до 200+ человек. 7 лет опыта."
+      }
+    },
+    {
+      "path": "/xizmatlar",
+      "title": {
+        "uz": "Professional cleaning xizmatlari",
+        "ru": "Профессиональные клининговые услуги"
+      },
+      "description": {
+        "uz": "General cleaning, remontdan keyingi tozalash, fasad va baland binolar oynalarini yuvish, granit va marmarga ishlov, pol qoplamalari va 50–200+ xodimgacha outsourcing. Biznes markazlari, zavodlar va qurilish obyektlari uchun.",
+        "ru": "Генеральная уборка, уборка после ремонта, мойка фасадов и окон высотных зданий, обработка гранита и мрамора, полы и аутсорсинг персонала от 50 до 200+ человек. Для бизнес-центров, заводов и строительных объектов."
+      }
+    }
+  ],
+  "partners": [
+    {
+      "order": 0,
+      "name": "NORDVEL",
+      "logo_path": "/images/partners/_preview/mark-01.svg",
+      "website": "https://example.com/mark-01",
+      "monochrome": false,
+      "description": {
+        "uz": "Kunlik va general cleaning",
+        "ru": "Ежедневная и генеральная уборка"
+      },
+      "category": {
+        "uz": "Biznes markazi",
+        "ru": "Бизнес-центр"
+      }
+    },
+    {
+      "order": 1,
+      "name": "AK",
+      "logo_path": "/images/partners/_preview/mark-02.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "",
+        "ru": ""
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 2,
+      "name": "MERIDIAN GROUP",
+      "logo_path": "/images/partners/_preview/mark-03.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "Fasad va oyna yuvish",
+        "ru": "Мойка фасадов и окон"
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 3,
+      "name": "ORIENT",
+      "logo_path": "/images/partners/_preview/mark-04.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "",
+        "ru": ""
+      },
+      "category": {
+        "uz": "Ishlab chiqarish",
+        "ru": "Производство"
+      }
+    },
+    {
+      "order": 4,
+      "name": "VOLTA",
+      "logo_path": "/images/partners/_preview/mark-05.svg",
+      "website": "https://example.com/mark-05",
+      "monochrome": false,
+      "description": {
+        "uz": "Outsourcing bo'yicha hamkorlik",
+        "ru": "Сотрудничество по аутсорсингу"
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 5,
+      "name": "QR",
+      "logo_path": "/images/partners/_preview/mark-06.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "",
+        "ru": ""
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 6,
+      "name": "SILK ROAD LOGISTICS",
+      "logo_path": "/images/partners/_preview/mark-07.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "Kunlik va general cleaning",
+        "ru": "Ежедневная и генеральная уборка"
+      },
+      "category": {
+        "uz": "Savdo majmuasi",
+        "ru": "Торговый комплекс"
+      }
+    },
+    {
+      "order": 7,
+      "name": "ATLAS",
+      "logo_path": "/images/partners/_preview/mark-08.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "",
+        "ru": ""
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 8,
+      "name": "ZENIT",
+      "logo_path": "/images/partners/_preview/mark-09.svg",
+      "website": "https://example.com/mark-09",
+      "monochrome": false,
+      "description": {
+        "uz": "Fasad va oyna yuvish",
+        "ru": "Мойка фасадов и окон"
+      },
+      "category": {
+        "uz": "",
+        "ru": ""
+      }
+    },
+    {
+      "order": 9,
+      "name": "PARSEC",
+      "logo_path": "/images/partners/_preview/mark-10.svg",
+      "website": "",
+      "monochrome": false,
+      "description": {
+        "uz": "",
+        "ru": ""
+      },
+      "category": {
+        "uz": "Biznes markazi",
+        "ru": "Бизнес-центр"
+      }
+    }
+  ]
+}

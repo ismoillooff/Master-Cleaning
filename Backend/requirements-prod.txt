@@ -1,0 +1,8 @@
+# Production-only additions.
+#
+#   pip install -r requirements-prod.txt
+
+-r requirements.txt
+
+# WSGI server. Linux/macOS only — on Windows use `waitress` or run behind WSL.
+gunicorn==23.0.0

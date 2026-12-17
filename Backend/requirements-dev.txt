@@ -1,0 +1,8 @@
+# Development tooling. Not needed to run the app or the test suite.
+#
+#   pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+black==26.1.0
+ruff==0.16.4

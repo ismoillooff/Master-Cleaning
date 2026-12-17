@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   CLEAN MASTER — ADMIN DESIGN SYSTEM
+
+   Related to the public site, deliberately not the same thing.
+
+   The public site is an editorial object: 90px headlines, hairlines instead of
+   boxes, motion carrying meaning. An operations panel that borrowed those
+   values would be beautiful and slow to use — an editor scanning ninety rows
+   needs density, alignment and instant state, not composition.
+
+   So this file keeps the brand's blue, its ink, its mono numerals and its
+   easing, and changes everything about scale: 13–14px base, 36px controls,
+   32px table rows, 8px radii, one accent colour used only for the thing that
+   is currently true. No gradients, no shadows beyond a 1px lift, no colour
+   that is not carrying information.
+
+   It is a separate stylesheet imported only by /admin, so nothing here can
+   reach the public pages — which is the same separation the CMS enforces
+   between content and presentation (§69, §83).
+   ========================================================================= */
+
+@theme {
+  --color-ink: #07101b;
+  --color-blue: #087af5;
+  --color-blue-deep: #0563d8;
+  --color-signal: #30d158;
+  --color-danger: #e5484d;
+  --color-warn: #f5a524;
+}
+
+:root {
+  --a-bg: #f7f8fa;
+  --a-surface: #ffffff;
+  --a-sunken: #f1f3f7;
+  --a-line: #e6e9ef;
+  --a-line-strong: #d4d9e2;
+  --a-text: #101725;
+  --a-muted: #6b7482;
+  --a-faint: #98a1af;
+
+  --a-sidebar: 248px;
+  --a-topbar: 56px;
+  --a-radius: 8px;
+  --a-radius-lg: 12px;
+
+  --a-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-mono: var(--font-tech-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--a-line);
+  }
+
+  body {
+    background: var(--a-bg);
+    color: var(--a-text);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Focus is never removed and never subtle — an operator using the keyboard
+     must always know where they are (§97). */
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-blue) 22%, transparent);
+  }
+}
+
+@layer components {
+  /* --- Layout ----------------------------------------------------------- */
+
+  .a-shell {
+    display: grid;
+    grid-template-columns: var(--a-sidebar) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  @media (max-width: 1023px) {
+    .a-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .a-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .a-body {
+    padding: 24px clamp(16px, 3vw, 32px) 64px;
+  }
+
+  /* --- Surfaces --------------------------------------------------------- */
+
+  .a-card {
+    background: var(--a-surface);
+    border: 1px solid var(--a-line);
+    border-radius: var(--a-radius-lg);
+  }
+
+  .a-card-pad {
+    padding: clamp(16px, 2.2vw, 24px);
+  }
+
+  /* --- Type ------------------------------------------------------------- */
+
+  .a-h1 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .a-h2 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .a-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--a-muted);
+    margin-bottom: 6px;
+  }
+
+  .a-hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--a-faint);
+    margin-top: 6px;
+  }
+
+  .a-error {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-danger);
+    margin-top: 6px;
+  }
+
+  .a-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Controls --------------------------------------------------------- */
+
+  .a-input,
+  .a-select,
+  .a-textarea {
+    width: 100%;
+    background: var(--a-surface);
+    border: 1px solid var(--a-line-strong);
+    border-radius: var(--a-radius);
+    padding: 0 10px;
+    height: 36px;
+    font-size: 14px;
+    color: var(--a-text);
+    transition:
+      border-color 140ms var(--a-ease),
+      box-shadow 140ms var(--a-ease);
+  }
+
+  .a-textarea {
+    height: auto;
+    padding: 9px 10px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 84px;
+  }
+
+  .a-input:focus,
+  .a-select:focus,
+  .a-textarea:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue) 14%, transparent);
+  }
+
+  .a-input[aria-invalid="true"],
+  .a-textarea[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .a-input::placeholder,
+  .a-textarea::placeholder {
+    color: var(--a-faint);
+  }
+
+  .a-select {
+    appearance: none;
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7482' stroke-width='1.5'%3E%3Cpath d='M4 6.5 8 10.5l4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 14px;
+  }
+
+  .a-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--a-radius);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 140ms var(--a-ease),
+      border-color 140ms var(--a-ease),
+      color 140ms var(--a-ease);
+  }
+
+  .a-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .a-btn-primary {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  .a-btn-primary:hover:not(:disabled) {
+    background: var(--color-blue-deep);
+  }
+
+  .a-btn-secondary {
+    background: var(--a-surface);
+    border-color: var(--a-line-strong);
+    color: var(--a-text);
+  }
+  .a-btn-secondary:hover:not(:disabled) {
+    border-color: var(--a-muted);
+  }
+
+  .a-btn-ghost {
+    background: transparent;
+    color: var(--a-muted);
+  }
+  .a-btn-ghost:hover:not(:disabled) {
+    background: var(--a-sunken);
+    color: var(--a-text);
+  }
+
+  .a-btn-danger {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
+    color: var(--color-danger);
+  }
+  .a-btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-danger) 8%, transparent);
+  }
+
+  .a-btn-sm {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  /* --- Status ----------------------------------------------------------- */
+
+  /* A dot AND a word: status is never carried by colour alone (§97). */
+  .a-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px 0 7px;
+    border-radius: 999px;
+    border: 1px solid var(--a-line);
+    background: var(--a-surface);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--a-muted);
+    white-space: nowrap;
+  }
+
+  .a-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .a-pill[data-tone="published"] {
+    color: #0a7d3f;
+    border-color: color-mix(in srgb, var(--color-signal) 34%, transparent);
+    background: color-mix(in srgb, var(--color-signal) 9%, transparent);
+  }
+  .a-pill[data-tone="published"]::before {
+    background: var(--color-signal);
+    opacity: 1;
+  }
+
+  .a-pill[data-tone="draft"] {
+    color: #8a6100;
+    border-color: color-mix(in srgb, var(--color-warn) 38%, transparent);
+    background: color-mix(in srgb, var(--color-warn) 10%, transparent);
+  }
+  .a-pill[data-tone="draft"]::before {
+    background: var(--color-warn);
+    opacity: 1;
+  }
+
+  .a-pill[data-tone="danger"] {
+    color: var(--color-danger);
+    border-color: color-mix(in srgb, var(--color-danger) 34%, transparent);
+    background: color-mix(in srgb, var(--color-danger) 8%, transparent);
+  }
+  .a-pill[data-tone="danger"]::before {
+    background: var(--color-danger);
+    opacity: 1;
+  }
+
+  .a-pill[data-tone="info"] {
+    color: var(--color-blue-deep);
+    border-color: color-mix(in srgb, var(--color-blue) 30%, transparent);
+    background: color-mix(in srgb, var(--color-blue) 8%, transparent);
+  }
+  .a-pill[data-tone="info"]::before {
+    background: var(--color-blue);
+    opacity: 1;
+  }
+
+  /* --- Table ------------------------------------------------------------ */
+
+  .a-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+  }
+
+  .a-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--a-faint);
+    padding: 0 12px 8px;
+    white-space: nowrap;
+  }
+
+  .a-table td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--a-line);
+    vertical-align: middle;
+  }
+
+  .a-table tbody tr:hover td {
+    background: var(--a-sunken);
+  }
+
+  .a-table a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .a-table a:hover {
+    color: var(--color-blue-deep);
+  }
+
+  /* --- Sidebar ---------------------------------------------------------- */
+
+  .a-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: var(--a-radius);
+    font-size: 13.5px;
+    color: var(--a-muted);
+    transition:
+      background-color 140ms var(--a-ease),
+      color 140ms var(--a-ease);
+  }
+
+  .a-nav-link:hover {
+    background: var(--a-sunken);
+    color: var(--a-text);
+  }
+
+  .a-nav-link[aria-current="page"] {
+    background: color-mix(in srgb, var(--color-blue) 9%, transparent);
+    color: var(--color-blue-deep);
+    font-weight: 500;
+  }
+
+  .a-nav-link svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    opacity: 0.75;
+  }
+
+  .a-nav-group {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--a-faint);
+    padding: 0 10px;
+    margin: 18px 0 6px;
+  }
+}
+
+@layer utilities {
+  /* Screen-reader-only, matching the public site's helper name. */
+  .a-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* The one motion in the admin: a row acknowledging that it saved. */
+@keyframes a-flash {
+  from {
+    background: color-mix(in srgb, var(--color-signal) 18%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

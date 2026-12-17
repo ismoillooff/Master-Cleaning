@@ -1,0 +1,990 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   CLEAN MASTER — DESIGN SYSTEM
+   Art direction: "Measured Precision"
+   Architectural/engineering documentation language — hairline rules, measure
+   ticks, monospace numerals, index numbers, strict editorial grid.
+   Surfaces are separated by rules and whitespace, not by boxes.
+   ========================================================================= */
+
+@theme {
+  /* --- Color roles (1 brand + neutrals + 1 sparing accent) --- */
+  --color-ink: #07101b;
+  --color-ink-soft: #0e1826;
+  --color-paper: #ffffff;
+  --color-mist: #f5f7fa;
+  --color-surface: #eef1f6;
+  --color-blue: #087af5;
+  --color-blue-deep: #0563d8;
+  --color-blue-hover: #0570e8;
+  --color-blue-wash: #e9f2fe;
+  --color-muted: #68717d;
+  /* Green is an accent, never a second brand colour: status dots, checks,
+     confirmation. It must not appear as a surface or a heading colour. */
+  --color-signal: #30d158;
+
+  /* Hairlines — the primary structural device of this system */
+  --color-rule: rgba(10, 20, 40, 0.08);
+  --color-rule-strong: rgba(10, 20, 40, 0.16);
+  --color-rule-invert: rgba(255, 255, 255, 0.14);
+  --color-rule-invert-strong: rgba(255, 255, 255, 0.28);
+
+  /* --- Radius scale --- */
+  --radius-card: 20px;
+  --radius-frame: 28px;
+
+  /* --- Typography --- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-tech-mono), ui-monospace, monospace;
+
+  /* --- Breakpoints (design targets: 360/390/768/1440/1920) --- */
+  --breakpoint-xs: 25rem;
+}
+
+:root {
+  /* --- Layout --- */
+  --shell-max: 1440px;
+  --shell-pad: 20px;
+
+  /* Distance from the viewport edge to the shell's content edge — the line
+     the logo, the nav and the hero copy all start on. `.shell` produces it
+     implicitly by centring; this exposes it so full-bleed elements can align
+     to the same line without being trapped inside the shell's max-width. */
+  --shell-gutter: max(
+    var(--shell-pad),
+    calc((100vw - var(--shell-max)) / 2 + var(--shell-pad))
+  );
+
+  /* Where the hero media starts vertically: clear of the floating navbar. */
+  --hero-media-top: clamp(84px, 9vh, 108px);
+
+  /* Share of the viewport the media element occupies at rest.
+     Note this is the DOM width, NOT where the picture becomes visible — the
+     left fifth of it is feathered away, so the footage reads as starting
+     around 56vw while the element itself begins at 40vw. Those two
+     coordinates are deliberately different; that gap is what removes the
+     seam. */
+  --hero-media-w: 78%;
+
+  /* Where the dissolve BEGINS, as a share of the viewport. This is the design
+     boundary; --hero-media-w above is only the canvas the mask is painted on,
+     and it is deliberately wider so the slant has somewhere to go as it
+     descends. Without that headroom the diagonal runs off the element and you
+     see its hard left edge below the copy. */
+  --hero-edge: 40%;
+
+  /* Width of the dissolve from white into footage. Wide, because the ramp
+     below is deliberately slow at the start — the picture must still be
+     ~2% opaque where the headline ends. */
+  --hero-feather: clamp(240px, 22vw, 520px);
+
+  /* Angle of that dissolve.
+     90deg is a vertical edge; past it the boundary leans, so the footage
+     starts high on the right and reaches further left as it descends. The
+     slant is what stops the composition reading as two stacked columns — but
+     it is carried by the same soft ramp, because a hard diagonal is just the
+     old seam rotated. */
+  --hero-slant: 108deg;
+
+  /* --- Hero display size ---
+     Set per language, because the authored line breaks make the headline only
+     as large as its longest line. "Профессиональный" measures 1.7× the width
+     of "Professional" at the same size, so a single scale would either burst
+     the Russian column or leave the Uzbek one looking timid. Two scales, each
+     sized to its own longest line, is the honest fix. */
+  --hero-display: clamp(3.25rem, 6.2vw, 6rem);
+
+  /* --- Section rhythm --- */
+  --section-y: 88px;
+
+  /* --- Motion tokens (tuned once, reused everywhere) --- */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-soft: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --dur-micro: 140ms;
+  --dur-ui: 260ms;
+  --dur-section: 560ms;
+}
+
+:root:lang(ru) {
+  /* Ceiling measured, not guessed: "Профессиональный" runs 1.72× the width of
+     "Professional" at the same size, and the copy column now stops at the
+     media's leading edge. Both terms are sized to that measurement. */
+  --hero-display: clamp(2.125rem, 3.5vw, 3.5rem);
+}
+
+/* From `lg` the headline is sized by its COLUMN, not the viewport.
+   ─────────────────────────────────────────────────────────────────────────
+   The two diverge: the copy starts at the shell gutter, which grows at half
+   the viewport's rate, while its right limit tracks the media's leading edge
+   at 0.46 of it. So past 1440 the column actually gets NARROWER as the screen
+   gets wider — 553px at 1440, 505px at 2365, 462px at 3440 — while a vw-based
+   size keeps climbing. That is why "Professional" clipped on a wide monitor
+   and not on a laptop.
+
+   Container units close the gap for good: 18cqw is the largest size at which
+   the longest authored line still fits its own column, so the headline can no
+   longer outgrow the space it is set in at any width. */
+@media (min-width: 1024px) {
+  [data-hero-copy] {
+    container-type: inline-size;
+    /* Containment zeroes the intrinsic contribution, so as a flex item the
+       column would otherwise collapse; the max-width still caps it. */
+    width: 100%;
+  }
+
+  [data-hero-copy] .t-display {
+    font-size: clamp(3.25rem, 18cqw, 6rem);
+  }
+
+  /* "Профессиональный" renders 9.25px wide per 1px of font-size, so the
+     column can carry 1/9.25 ≈ 0.108 of its own width. 10.5cqw keeps a margin. */
+  :root:lang(ru) [data-hero-copy] .t-display {
+    font-size: clamp(2.125rem, 10.5cqw, 3.5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --shell-pad: 32px;
+    --section-y: 120px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --shell-pad: 48px;
+    --section-y: 156px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --shell-pad: 80px;
+    --section-y: 184px;
+  }
+}
+
+/* The slant steepens with the screen.
+   Above the pivot the lean pushes the footage right, and how much of that a
+   layout can absorb depends on how wide the copy is RELATIVE to the viewport.
+   At 1440 the column is a third of the screen and a steep lean would starve
+   the video; past 1600 the same column is a fifth, so the angle can open up
+   without taking anything the composition needs. */
+@media (min-width: 1600px) {
+  :root {
+    --hero-slant: 116deg;
+  }
+}
+
+@media (min-width: 2100px) {
+  :root {
+    --hero-slant: 124deg;
+  }
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================= */
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-blue);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Lenis owns the scroll when active; disable native smooth to avoid fighting */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================================================
+   COMPONENTS
+   Everything here lives in the `components` layer so that a Tailwind utility
+   at the call site always wins. Colour is a ROLE, not part of the type scale:
+   `.t-lead` carries size/rhythm only, and each surface sets its own colour —
+   which is what keeps white-on-blue sections legible.
+   ========================================================================= */
+
+@layer components {
+  /* --- Layout primitives --- */
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: var(--shell-pad);
+  }
+
+  .section-y {
+    padding-block: var(--section-y);
+  }
+
+  /* 12-column editorial grid */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  /* --- Typography scale (size and rhythm only) --- */
+
+  /* Hero headline. Authored as four explicit lines so the browser never
+     chooses the breaks — each line is one mask, and a line that wrapped would
+     reveal in two pieces.
+
+     Because the breaks are authored, the type can only be as large as the
+     LONGEST line at the narrowest column, which is why the ceiling is 104px
+     rather than the 128px the column looks like it could take. */
+  .t-display {
+    font-size: var(--hero-display, clamp(3.25rem, 5.6vw, 6.5rem));
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+
+  /* Capped at 68px rather than 82px: section headings sit in a ~62%-width
+     column beside their lead paragraph, and above this size every two-line
+     heading on the site breaks into three. */
+  .t-h2 {
+    font-size: clamp(2.25rem, 4.2vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.042em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .t-h3 {
+    font-size: clamp(1.625rem, 2.8vw, 2.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.034em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .t-h4 {
+    font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.026em;
+    font-weight: 500;
+  }
+
+  .t-lead {
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  .t-body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  /* Eyebrow / label — mono, spaced, uppercase. Used for every section index. */
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Big editorial statistic. Sized to sit in a quarter-width column WITH its
+     unit beside it, not to be as large as possible. */
+  .t-stat {
+    font-size: clamp(2.75rem, 4.6vw, 4.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.042em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Line-mask reveal: clip the line, translate from below. No layout work. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+}
+
+/* ============================================================================
+   THE HEADLINE'S VIDEO FILL IS A RESTING STATE
+   ─────────────────────────────────────────────────────────────────────────
+   Chromium leaks a one-pixel dark seam along the top and bottom of a
+   `mix-blend-screen` knock-out over a <canvas> for exactly as long as the
+   layer is being animated (see FilledLine for the full finding). So the fill
+   is withheld while the headline is in motion — during its entrance, and
+   while the scroll is carrying the copy away — and resolves in once the type
+   is still, which is also the only moment the texture can be read.
+
+   Default is VISIBLE. `data-hero-moving` is added by the hero timeline, so a
+   reduced-motion or no-JS visitor, who never gets either animation, sees the
+   filled headline from the first paint.
+
+   Unlayered on purpose: it must outrank the utilities on the element.
+   ========================================================================= */
+
+[data-hero-fill] {
+  opacity: 1;
+  /* Out quickly so the seam cannot appear; back in slowly, because that half
+     is the one the reader actually watches. */
+  transition: opacity 420ms var(--ease-expo);
+}
+
+html[data-hero-moving] [data-hero-fill] {
+  opacity: 0;
+  transition-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-fill] {
+    opacity: 1 !important;
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   UTILITIES
+   ========================================================================= */
+
+@layer utilities {
+  /* Numerals: tabular everywhere they carry meaning */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+/* ============================================================================
+   MOTION
+   Content is visible by default. Hidden ONLY when JS confirmed motion is on,
+   so no-JS and reduced-motion users never get a blank page. Deliberately
+   unlayered: these must outrank the component layer.
+   ========================================================================= */
+
+.motion-ready [data-reveal-line],
+.motion-ready [data-reveal-fade],
+.motion-ready [data-partners-label],
+.motion-ready [data-marquee-row],
+.motion-ready [data-index-row],
+.motion-ready [data-op-row] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-ready [data-reveal-line],
+  .motion-ready [data-reveal-fade],
+  .motion-ready [data-partners-label],
+  .motion-ready [data-marquee-row],
+  .motion-ready [data-index-row],
+  .motion-ready [data-op-row] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* The services page holds one column while a photograph travels past it.
+     With motion reduced there is nothing travelling, so holding the column
+     only strands the reader beside a static picture. */
+  [data-service] .lg\:sticky,
+  [data-service] [class*="sticky"] {
+    position: static !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================================
+   HERO JOURNEY
+   The scroll runway that the hero expansion needs, and the navigation theme
+   it forces on the way through.
+
+   The extra height is applied ONLY under `.motion-ready` — the head script
+   withholds that class from reduced-motion visitors and it never lands at all
+   when scripting is off. So the fallback is not a special case that has to be
+   maintained: without it the hero is simply a one-screen editorial block with
+   a rounded video frame, which is what the markup already describes.
+   ========================================================================= */
+
+/* Below `lg` the frame opens in place as it passes through the viewport, so
+   the section needs no runway at all — only the pinned desktop version does. */
+/* The feathered leading edge.
+   ─────────────────────────────────────────────────────────────────────────
+   A mask, not a white overlay on top. The two look identical over a white
+   page, but a mask makes the media genuinely transparent, so the brand circle
+   behind it still shows through the dissolve — an overlay would paint it out.
+
+   It lives in CSS rather than only in the timeline so that the static hero is
+   correct for reduced-motion and no-JS visitors too; the timeline overwrites
+   these same stops per frame while it is scrubbing, and hands them back on
+   teardown.
+
+   Seven stops, weighted slowly at the start: the picture has to be barely
+   perceptible where the headline ends and only gain presence well right of
+   it. Fewer stops band visibly on a wide gradient. */
+@media (min-width: 1024px) {
+  [data-hero-media] {
+    -webkit-mask-image: linear-gradient(
+      var(--hero-slant),
+      rgba(0, 0, 0, 0) 23%,
+      rgba(0, 0, 0, 0.02) calc(var(--hero-feather) * 0.2),
+      rgba(0, 0, 0, 0.07) calc(var(--hero-feather) * 0.36),
+      rgba(0, 0, 0, 0.2) calc(23% + var(--hero-feather) * 0.52),
+      rgba(0, 0, 0, 0.45) calc(23% + var(--hero-feather) * 0.7),
+      rgba(0, 0, 0, 0.75) calc(23% + var(--hero-feather) * 0.87),
+      rgb(0, 0, 0) calc(23% + var(--hero-feather))
+    );
+    mask-image: linear-gradient(
+      var(--hero-slant),
+      rgba(0, 0, 0, 0) 23%,
+      rgba(0, 0, 0, 0.02) calc(var(--hero-feather) * 0.2),
+      rgba(0, 0, 0, 0.07) calc(var(--hero-feather) * 0.36),
+      rgba(0, 0, 0, 0.2) calc(23% + var(--hero-feather) * 0.52),
+      rgba(0, 0, 0, 0.45) calc(23% + var(--hero-feather) * 0.7),
+      rgba(0, 0, 0, 0.75) calc(23% + var(--hero-feather) * 0.87),
+      rgb(0, 0, 0) calc(23% + var(--hero-feather))
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+@media (min-width: 1024px) {
+  .motion-ready [data-hero-journey] {
+    height: 240svh;
+  }
+
+  /* The hand-off. The runway is 240svh and the sticky viewport holds the
+     first 140svh of it, so pulling the next section up by 25svh starts it
+     rising into shot at ~82% progress — the moment the frame finishes
+     opening — and it covers the screen by the time the hero unpins.
+
+     Deliberately keyed to the ADJACENT sibling rather than baked into one
+     component: whichever section follows the hero inherits the whole rising
+     treatment — the lift, the corners and the shadow that separates it from
+     the footage — and a section that no longer sits there loses all three
+     without anyone having to remember to strip them. */
+  .motion-ready [data-hero-journey] + [data-hero-next] {
+    margin-top: -25svh;
+    border-top-left-radius: 36px;
+    border-top-right-radius: 36px;
+    box-shadow: 0 -24px 60px -34px rgba(8, 17, 31, 0.4);
+  }
+}
+
+/* ============================================================================
+   PARTNER MARQUEE
+   Two counter-rotating logo rows. The loop is arithmetic, not a trick: the
+   track holds one set twice and travels exactly half its own width, so the
+   wrap point lands on an identical frame every cycle.
+
+   The horizontal rhythm is carried by the CELLS, not by `gap` on the track.
+   A flex gap would insert one extra span between the two sets and nowhere
+   else, which is precisely the width of the stutter it would cause.
+   ========================================================================= */
+
+/* One tile size for every partner, at every position in both rows.
+   ─────────────────────────────────────────────────────────────────────────
+   The tile is the constant and the logo is fitted into it — never the other
+   way round. Sizing each item to its own mark is what produces a strip of
+   mismatched blocks where a 6:1 wordmark occupies three times the width of
+   a monogram and the row has no rhythm at all.
+
+   The desktop width tracks the viewport rather than sitting on a fixed px
+   value, because the failure at 1920 is not that the tiles are wrong — it is
+   that a tile sized for 1366 reads as a postage stamp across a screen half
+   again as wide. */
+/* Width is held and HEIGHT is the variable.
+   A logo strip is read across, not down: keeping the tiles wide preserves the
+   rhythm of the row while a lower box turns the band from a grid of cards into
+   the quiet bridge it is meant to be between the hero and the figures below.
+   The mark's own caps (FIT in Partners.tsx) come down with it, so a shorter
+   tile does not simply crop the logo — the logo is set smaller inside it. */
+[data-partners] {
+  --tile-w: clamp(146px, 44vw, 168px);
+  --tile-h: 40px;
+  --tile-r: 9px;
+  --tile-pad: 7px;
+  --marquee-gap: 12px;
+}
+
+@media (min-width: 768px) {
+  [data-partners] {
+    --tile-w: clamp(168px, 21vw, 200px);
+    --tile-h: 47px;
+    --tile-r: 10px;
+    --tile-pad: 8px;
+    --marquee-gap: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-partners] {
+    --tile-w: clamp(178px, 13vw, 232px);
+    --tile-h: clamp(50px, 3.5vw, 57px);
+    --tile-r: 10px;
+    --tile-pad: 9px;
+    --marquee-gap: 20px;
+  }
+}
+
+@media (min-width: 1600px) {
+  [data-partners] {
+    --marquee-gap: 34px;
+  }
+}
+
+/* Narrow on purpose: a wide fade eats the logo it is supposed to be
+   introducing. Marks nothing else — the tooltip is portalled out of here
+   precisely because this element clips and masks. */
+[data-marquee-viewport] {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+[data-marquee-track] {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left var(--marquee-dur, 34s) linear infinite;
+}
+
+[data-marquee-track][data-marquee-dir="right"] {
+  animation-name: marquee-right;
+}
+
+/* `flex: none` on both sets is what guarantees the halves are equal — a
+   shrunk set would make -50% land mid-logo. */
+[data-marquee-set] {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The cell is spacing only; everything visible belongs to the tile inside it.
+   The extra 8px is headroom for the 2px hover lift and the 2px accent rule
+   beneath it. This is the hard floor — the row clips its own overflow, so any
+   less and the rule under an active tile is cut in half. */
+[data-partner-cell] {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--tile-h) + 8px);
+  padding-inline: calc(var(--marquee-gap) / 2);
+}
+
+/* The tile.
+   ─────────────────────────────────────────────────────────────────────────
+   A clean rectangle, not a pill and not a card: 16px of radius, a hairline
+   at 5% and a 1px shadow that exists only to lift the white off the tinted
+   surface behind it. Anything heavier and the reader sees the container
+   instead of the logo, which is the exact failure this replaces. */
+[data-partner-logo] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  padding: var(--tile-pad);
+  border-radius: var(--tile-r);
+  background: var(--color-paper);
+  border: 1px solid rgba(10, 20, 40, 0.05);
+  box-shadow: 0 1px 2px rgba(8, 17, 31, 0.025);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--dur-ui) var(--ease-expo),
+    border-color var(--dur-ui) var(--ease-expo),
+    box-shadow var(--dur-ui) var(--ease-expo),
+    opacity var(--dur-ui) var(--ease-expo);
+}
+
+a[data-partner-logo] {
+  cursor: pointer;
+}
+
+[data-partner-logo]:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Both caps bind, and both are set per partner from the mark's own
+   proportions — see FIT in Partners.tsx. Percentages resolve against the
+   tile's content box, so the padding above is already accounted for.
+
+   Colour is kept: a partner is recognised by its own blue or red long before
+   its name is read, and a row of uniformly grey marks is the generic sponsor
+   strip. Only presence is dialled back at rest — 88% opacity and a touch of
+   desaturation — so the band reads as texture until it is looked at. */
+[data-partner-img] {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--logo-max-w, 76%);
+  max-height: var(--logo-max-h, 56%);
+  object-fit: contain;
+  opacity: 0.88;
+  filter: saturate(0.88);
+  transform: scale(var(--logo-scale, 1));
+  transition:
+    transform var(--dur-ui) var(--ease-expo),
+    filter var(--dur-ui) var(--ease-expo),
+    opacity var(--dur-ui) var(--ease-expo);
+}
+
+/* Escape hatch for a single mark loud enough to break the row. */
+[data-partner-img][data-partner-mono] {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* Focus falls on the rest of the row, never off it — and it is the MARKS
+   that recede, not the tiles. Fading the whole tile turns its white surface
+   translucent over the tinted section behind it, so the grid the tiles were
+   introduced to create is the first thing to dissolve. */
+[data-partner-cell][data-dim] [data-partner-img] {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+[data-partner-cell][data-active] [data-partner-logo] {
+  transform: translateY(-2px);
+  border-color: rgba(10, 20, 40, 0.1);
+  box-shadow: 0 10px 24px -14px rgba(8, 17, 31, 0.22);
+}
+
+[data-partner-cell][data-active] [data-partner-img] {
+  opacity: 1;
+  filter: saturate(1);
+  transform: scale(calc(var(--logo-scale, 1) * 1.035));
+}
+
+/* A short brand rule under the active tile — the accent, at the smallest
+   size that still registers.
+
+   Measured from the CELL and rendered as its sibling: the tile's own hover
+   transform makes it a containing block, which would otherwise carry the
+   rule up with it. */
+[data-partner-mark] {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 2px;
+  width: 22px;
+  translate: -50% 0;
+  scale: 0.25 1;
+  background: var(--color-blue);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-ui) var(--ease-expo),
+    scale var(--dur-ui) var(--ease-expo);
+}
+
+[data-partner-cell][data-active] [data-partner-mark] {
+  opacity: 1;
+  scale: 1 1;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---- Partner tooltip -----------------------------------------------------
+   Lives on <body>. The outer box is rewritten every frame with the cell's
+   position and therefore carries no transition; the card inside owns the
+   fade so the two never fight over the same matrix. */
+
+[data-partner-tip] {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+[data-partner-tip-card] {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 268px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 34px -16px rgba(7, 16, 27, 0.55);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.98);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 200ms var(--ease-out-soft),
+    transform 200ms var(--ease-out-soft);
+}
+
+[data-partner-tip][data-side="bottom"] [data-partner-tip-card] {
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  transform-origin: 50% 0;
+}
+
+[data-partner-tip-card][data-open] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-partner-tip-cat] {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+[data-partner-tip-name] {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+[data-partner-tip-desc] {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+[data-partner-tip-link] {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Brand blue is a white-surface colour; on ink it needs lifting to stay
+     legible at 10px. */
+  color: #69b0ff;
+}
+
+/* Reduced motion: no loop at all, and no duplicated logos to go with it.
+   What is left is a centred, wrapping list of the same marks — hover and
+   focus information still work.
+
+   Note the `!important`s are load-bearing here: the global reduced-motion
+   rule collapses every animation to 0.001ms with one iteration, which on an
+   infinite track would slam it straight to its -50% end frame and leave it
+   there. */
+@media (prefers-reduced-motion: reduce) {
+  [data-marquee-track] {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    will-change: auto;
+    /* The rows are full-bleed while they move; standing still they have to
+       return to the same measure as the rest of the page. */
+    padding-inline: var(--shell-pad);
+  }
+
+  [data-marquee-set] {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+  }
+
+  [data-marquee-set][data-marquee-mirror],
+  [data-partner-cell]:not([data-copy="0"]),
+  [data-marquee-row][data-marquee-echo] {
+    display: none;
+  }
+
+  [data-marquee-viewport] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Navigation over the open frame.
+   A gradient scrim rather than a panel: the bar itself must not become a
+   glass card sitting on top of the footage. */
+[data-nav-scrim] {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-expo);
+}
+
+.hero-invert [data-nav-scrim] {
+  opacity: 1;
+}
+
+.hero-invert [data-nav-bar] {
+  /* Whatever the scrolled state decided, the solid panel is wrong here. */
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.hero-invert [data-nav-tint] {
+  color: #fff;
+}
+
+.hero-invert [data-nav-link] {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-invert [data-nav-link]:hover,
+.hero-invert [data-nav-link][aria-current="true"] {
+  color: #fff;
+}
+
+.hero-invert [data-nav-outline] {
+  border-color: var(--color-rule-invert-strong);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-invert [data-nav-outline]:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.hero-invert [data-nav-cta] {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+/* Colour is the only thing that changes; it must not snap. */
+[data-nav-tint],
+[data-nav-link],
+[data-nav-outline],
+[data-nav-cta] {
+  transition:
+    color 420ms var(--ease-expo),
+    border-color 420ms var(--ease-expo),
+    background-color 420ms var(--ease-expo);
+}
+
+/* Scroll hint: a short bar travelling down a hairline. */
+@keyframes scroll-hint {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  60%,
+  100% {
+    transform: translate3d(0, 300%, 0);
+  }
+}
+
+/* ============================================================================
+   SERVICES PAGE
+   Only what Tailwind utilities cannot express: a keyframe, and the anchor
+   offset every in-page link on this page depends on.
+   ========================================================================= */
+
+/* The floating index preview. Keyed, so switching rows replays it rather than
+   cross-fading two frames on top of each other. */
+@keyframes services-preview {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Anchor landing.
+   ─────────────────────────────────────────────────────────────────────────
+   The service index is the page's own navigation, so every one of its links
+   lands on a section heading — and without this the navbar sits on top of it.
+   `scroll-margin-top` is the correct tool: it moves where the browser STOPS,
+   not where the section is, so nothing about the layout changes and the
+   sticky facade column is unaffected.
+
+   This is the REDUCED-MOTION path specifically. With motion allowed, Lenis
+   intercepts anchor clicks and applies its own -96px offset (see
+   SmoothScroll); with motion reduced Lenis never initialises and the browser
+   performs a native fragment jump, which is what reads this property. The two
+   offsets are deliberately the same number, so the landing position does not
+   depend on the visitor's motion preference. */
+[data-service],
+#kontakt {
+  scroll-margin-top: calc(var(--hero-media-top) + 12px);
+}

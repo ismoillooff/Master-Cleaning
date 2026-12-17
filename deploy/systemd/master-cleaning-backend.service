@@ -1,0 +1,17 @@
+[Unit]
+Description=Master Cleaning Backend (Django/gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=root
+Group=www-data
+WorkingDirectory=/root/Project/Master-Cleaning/Backend
+Environment="DJANGO_SETTINGS_MODULE=config.settings.production"
+ExecStart=/root/Project/Master-Cleaning/Backend/.venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8006 --timeout 120 config.wsgi:application
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

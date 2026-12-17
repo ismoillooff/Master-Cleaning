@@ -1,0 +1,28 @@
+# Clean Master backend — runtime dependencies.
+#
+# Verified together on Python 3.14.4. Django 6.1 is the current stable release
+# and the only line that supports Python 3.14; Django 5.2 LTS does not, so LTS
+# was not an option on this interpreter. Python 3.12+ is required.
+#
+#   pip install -r requirements.txt
+
+Django==6.1
+djangorestframework==3.18.0
+django-filter==26.1
+django-cors-headers==4.9.0
+django-environ==0.14.0
+drf-spectacular==0.30.0
+
+# Image handling: intrinsic dimensions at upload time and format verification.
+pillow==12.3.0
+
+# HTML sanitisation for the few rich-text fields (§105, §106).
+bleach==6.4.0
+
+# PostgreSQL driver. The [binary] extra ships wheels, so no local libpq or
+# compiler is needed on Windows, macOS or manylinux.
+psycopg[binary]==3.3.4
+
+# Static files with far-future caching headers, so Nginx is not required to
+# serve them (user-uploaded media still should be — see README "Production").
+whitenoise==6.12.0
